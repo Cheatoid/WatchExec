@@ -1,4 +1,4 @@
-name: .NET
+name: Build & Release
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup .NET
+      - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
@@ -64,26 +64,42 @@ jobs:
       - name: Publish framework-dependent release
         run: dotnet publish -c Release --no-build --self-contained false -o publish
 
-      - name: Create archive
+      - name: Publish self-contained release (linux-x64)
+        run: dotnet publish -c Release -r linux-x64 --self-contained true -o publish-linux-x64
+
+      - name: Publish self-contained release (win-x64)
+        run: dotnet publish -c Release -r win-x64 --self-contained true -o publish-win-x64
+
+      - name: Create archives
         shell: bash
         run: |
           cd publish
           zip -r "../WatchExec-${TAG}.zip" .
           # 7z a "WatchExec-${TAG}.zip" ./publish/*
+          cd ../publish-linux-x64
+          zip -r "../WatchExec-${TAG}-linux-x64.zip" .
+          cd ../publish-win-x64
+          zip -r "../WatchExec-${TAG}-win-x64.zip" .
 
-      - name: Upload artifact
+      - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
           name: WatchExec
-          path: WatchExec-${{ env.TAG }}.zip
+          path: |
+            WatchExec-${{ env.TAG }}.zip
+            WatchExec-${{ env.TAG }}-linux-x64.zip
+            WatchExec-${{ env.TAG }}-win-x64.zip
 
-      - name: Create GitHub Release
+      - name: Create GitHub release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           name: "WatchExec ${{ env.TAG }}"
           generate_release_notes: true
           prerelease: ${{ contains(env.TAG, '-') }}
-          files: WatchExec-${{ env.TAG }}.zip
+          files: |
+            WatchExec-${{ env.TAG }}.zip
+            WatchExec-${{ env.TAG }}-linux-x64.zip
+            WatchExec-${{ env.TAG }}-win-x64.zip
         env:
           GITHUB_TOKEN: ${{ github.token }}

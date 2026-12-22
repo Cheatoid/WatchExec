@@ -7,73 +7,103 @@ root = true
 [*]
 charset = utf-8
 end_of_line = lf
-indent_size = 2
+indent_size = 4
 indent_style = tab
-trim_trailing_whitespace = true
-insert_final_newline = true
+trim_trailing_whitespace = false
+insert_final_newline = false
+max_line_length = unset
 
 
 # C# files
 [**.cs]
 indent_size = 2
-indent_style = tab
+indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
 
 
 # Markdown files
 [**.md]
 indent_size = 2
 indent_style = space
+trim_trailing_whitespace = false
+insert_final_newline = true
 
 
 # Solution files
-[**.{sln,slnf,slnx}]
+[**.{sln,slnf}]
+indent_size = 4
+indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+
+[**.slnx]
 indent_size = 2
 indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
 
 
 # XML project files
 [**.{csproj,vbproj,vcxproj,vcxproj.filters,proj,projitems,shproj,nativeproj,locproj}]
-indent_size = 2
-indent_style = tab
+indent_size = 4
+indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
 
 
 # XML config files
 [**.{xml,imxml,stylecop,props,targets,ruleset,config,nuspec,resx,vsixmanifest,vsct}]
-indent_size = 2
-indent_style = tab
+indent_size = 4
+indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
 
 
 # JSON files
 [**.json]
 indent_size = 2
 indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 
 # TOML files
 [**.toml]
 indent_size = 2
 indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 
 # YAML config files
 [**.{yml,yaml}]
 indent_size = 2
 indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 
-# Powershell files
+# PowerShell files
 [**.ps1]
 indent_size = 2
-indent_style = tab
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 
 # Shell script files
 [**.sh]
 indent_size = 2
-indent_style = tab
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 
 # Batch files
 [**.{bat,cmd}]
 indent_size = 2
 indent_style = tab
+insert_final_newline = true
+trim_trailing_whitespace = true

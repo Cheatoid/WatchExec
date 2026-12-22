@@ -1,6 +1,6 @@
 # WatchExec
 
-Simple cross platform file watcher for running commands when files change.
+Simple cross-platform file watcher for running commands when files change.
 
 Built with C#, .NET 11 and `FileSystemWatcher` API.
 
@@ -66,23 +66,23 @@ If the config file does not exist in current directory, WatchExec creates an exa
 
 ## Config Fields
 
-| Field                      | Description                                                      |
-| -------------------------- | ---------------------------------------------------------------- |
-| `name`                     | Watcher name                                                     |
-| `path`                     | Directory to watch                                               |
-| `includeSubdirectories`    | Watch subdirectories                                             |
-| `regexPattern`             | Regex applied to normalized full paths                           |
-| `debounceMilliseconds`     | Delay before triggering command                                  |
-| `notifyFilters`            | FileSystemWatcher notify filters                                 |
-| `command`                  | Executable or shell command                                      |
-| `arguments`                | Command arguments                                                |
-| `workingDirectory`         | Working directory for the process                                |
-| `waitForExit`              | Wait for command completion                                      |
-| `internalBufferSizeKb`     | File watcher buffer size (4–64 KB)                               |
-| `skipEmptyFiles`           | Skip events for empty or missing files                           |
-| `substitutionJsonPath`     | Path to a JSON file for custom substitutions                     |
-| `cacheSubstitutionJson`    | Cache the substitution JSON at startup instead of re-reading     |
-| `environmentVariables`     | Key-value pairs set as environment variables for the process     |
+| Field                   | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `name`                  | Watcher name                                                 |
+| `path`                  | Directory to watch                                           |
+| `includeSubdirectories` | Watch subdirectories                                         |
+| `regexPattern`          | Regex applied to normalized full paths                       |
+| `debounceMilliseconds`  | Delay before triggering command                              |
+| `notifyFilters`         | FileSystemWatcher notify filters                             |
+| `command`               | Executable or shell command                                  |
+| `arguments`             | Command arguments                                            |
+| `workingDirectory`      | Working directory for the process                            |
+| `waitForExit`           | Wait for command completion                                  |
+| `internalBufferSizeKb`  | File watcher buffer size (4-64 KB)                           |
+| `skipEmptyFiles`        | Skip events for empty or missing files                       |
+| `substitutionJsonPath`  | Path to a JSON file for custom substitutions                 |
+| `cacheSubstitutionJson` | Cache the substitution JSON at startup instead of re-reading |
+| `environmentVariables`  | Key-value pairs set as environment variables for the process |
 
 ---
 
@@ -90,17 +90,17 @@ If the config file does not exist in current directory, WatchExec creates an exa
 
 These tokens can be used inside commands, arguments, and environment variable values.
 
-| Token           | Description                             |
-| --------------- | --------------------------------------- |
-| `{fullpath}`    | Full file path                          |
-| `{directory}`   | File directory                          |
-| `{filename}`    | File name with extension                |
-| `{name}`        | File name without extension             |
-| `{extension}`   | File extension (including dot)          |
+| Token           | Description                                     |
+| --------------- | ----------------------------------------------- |
+| `{fullpath}`    | Full file path                                  |
+| `{directory}`   | File directory                                  |
+| `{filename}`    | File name with extension                        |
+| `{name}`        | File name without extension                     |
+| `{extension}`   | File extension (including dot)                  |
 | `{event}`       | Event type (Created, Changed, Deleted, Renamed) |
-| `{timestamp}`   | Current Unix timestamp in milliseconds  |
-| `{oldfullpath}` | Previous file path (rename events only) |
-| `{oldfilename}` | Previous file name (rename events only) |
+| `{timestamp}`   | Current Unix timestamp in milliseconds          |
+| `{oldfullpath}` | Previous file path (rename events only)         |
+| `{oldfilename}` | Previous file name (rename events only)         |
 
 Any custom keys from a substitution JSON file are also available as tokens.
 
